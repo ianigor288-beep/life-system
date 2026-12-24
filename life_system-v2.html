@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b16">
+<title>LIFE SYSTEM</title>
+<style>
+:root{--bg:#080a14;--panel:#111528;--panel2:#171d34;--line:#283252;--text:#edf1ff;--muted:#929dbb;--blue:#70b7ff;--violet:#9b83ff;--cyan:#6ce5ef;--gold:#f2c879;--green:#76e0b0;--red:#ff7f96}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2850 0%,#080a14 52%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.app{max-width:760px;margin:auto;padding:18px 15px 100px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 18px}
+.brand{font-weight:900;letter-spacing:3px;font-size:18px}.brand span{color:var(--blue)}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px}
+.level-pill{border:1px solid #41588a;background:#101a31;padding:8px 11px;border-radius:20px;color:#b8d7ff;font-size:12px}
+h1{font-size:25px;margin:5px 0 4px;letter-spacing:.3px}h2{font-size:16px;margin:0 0 13px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px}
+.grid{display:grid;gap:12px}.hero{background:linear-gradient(135deg,#17294a,#17152f 70%);border:1px solid #354c78;border-radius:20px;padding:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #6daaff33;border-radius:50%;right:-65px;top:-75px;box-shadow:0 0 0 18px #6daaff0c, 0 0 0 38px #6daaff08}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.rank{font-size:10px;letter-spacing:2px;color:#a9cfff}.level{font-size:38px;font-weight:850;line-height:1.15;margin:5px 0}.level small{font-size:13px;color:#b8c9e9;font-weight:500}.xp-line{display:flex;justify-content:space-between;font-size:11px;color:#c1d0eb;margin:14px 0 7px}.bar{height:8px;background:#080d1b;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:20px;transition:width .25s}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));margin:13px 0}.card,.panel{background:linear-gradient(145deg,#131a2e,#101426);border:1px solid var(--line);border-radius:16px;padding:14px}.stat{font-size:22px;font-weight:800}.stat-label{font-size:11px;color:var(--muted);margin-top:3px}.section{margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.link-btn{border:0;background:none;color:var(--blue);font-size:12px}
+.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #252d46}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:#8c8bff}.task.done .task-name{text-decoration:line-through;color:#7e89a5}.task-name{font-size:13px;font-weight:600}.task-meta{font-size:10px;color:var(--muted);margin-top:3px}.xp-tag{margin-left:auto;color:#a8caff;font-size:11px;white-space:nowrap}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#0b0e1bf2;border-top:1px solid #293251;backdrop-filter:blur(16px);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.nav-inner{width:min(760px,100%);display:flex;justify-content:space-around}.nav button{border:0;background:none;color:#7f8aa8;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 8px}.nav button.active{color:#a9d2ff}.nav .ico{font-size:19px}
+.view{display:none}.view.active{display:block}
+.btn{border:1px solid #465b8b;background:linear-gradient(100deg,#253c67,#302655);border-radius:11px;padding:10px 13px;font-size:12px;font-weight:700}.btn.secondary{background:#151c31;border-color:#303d5d}.btn.danger{border-color:#754050;background:#301a28;color:#ffb1bf}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.field{width:100%;background:#0b1020;border:1px solid #303b5a;color:var(--text);border-radius:10px;padding:11px;font-size:13px;outline:none}.field:focus{border-color:var(--blue)}textarea.field{min-height:90px;resize:vertical}.form{display:grid;gap:9px;margin-top:12px}
+.mission{border:1px solid var(--line);background:#12182a;border-radius:14px;padding:13px;margin-bottom:9px}.mission-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.chip{font-size:10px;padding:4px 7px;border:1px solid #3c4c70;border-radius:20px;color:#b5d3ff;white-space:nowrap}.mission p{font-size:12px;color:var(--muted);margin:7px 0 11px}
+.attr{display:grid;grid-template-columns:52px 1fr 35px;gap:10px;align-items:center;margin:14px 0}.attr-code{font-weight:850;color:#a9d0ff}.attr .bar{height:7px}.attr-val{text-align:right;font-size:12px;color:#c5d6f5}
+.day{display:grid;grid-template-columns:65px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #252d46}.time{font-size:12px;color:#a8caff;font-weight:700}.activity{font-size:13px;font-weight:650}.activity small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.empty{color:var(--muted);font-size:12px;padding:12px 0}.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#1c2944;border:1px solid #4a6395;padding:10px 14px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:9}.toast.show{opacity:1}
+.month-box{background:linear-gradient(145deg,#141d34,#12162b);border:1px solid #344872;border-radius:14px;padding:13px;margin-top:10px}
+.month-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.month-stat{background:#0c1121;border:1px solid #263150;border-radius:11px;padding:10px}
+.month-stat strong{display:block;font-size:18px;color:#eaf2ff}
+.month-stat span{font-size:10px;color:var(--muted)}
+.missed-list{display:grid;gap:6px;margin-top:8px}
+.missed-item{background:#18162a;border:1px solid #3b2d4a;border-radius:10px;padding:8px 10px;font-size:12px;color:#d9d0ee}
+footer{text-align:center;color:#65708c;font-size:10px;margin:25px 0 0}
+@media(min-width:600px){.cards{grid-template-columns:repeat(4,1fr)}.month-grid{grid-template-columns:repeat(4,1fr)}.app{padding-top:25px}.hero{padding:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">LIFE <span>SYSTEM</span></div><div class="eyebrow">PERSONAL DEVELOPMENT PROTOCOL</div></div><div class="level-pill" id="rankPill">RANK E</div></header>
+
+<section id="dashboard" class="view active">
+<div class="hero">
+ <div class="hero-top"><div><div class="rank">STATUS DO JOGADOR</div><div class="level">LV. <span id="level">1</span> <small id="rankName">— INICIANTE</small></div><div class="small muted">Sua evolução começa com a próxima missão.</div></div><div style="font-size:34px">◈</div></div>
+ <div class="xp-line"><span>EXPERIÊNCIA</span><span id="xpText">0 / 100 XP</span></div><div class="bar"><i id="xpBar"></i></div>
+</div>
+<div class="grid cards">
+ <div class="card"><div class="stat" id="todayCount">0/0</div><div class="stat-label">MISSÕES DE HOJE</div></div>
+ <div class="card"><div class="stat" id="streak">0</div><div class="stat-label">DIAS REGISTRADOS</div></div>
+ <div class="card"><div class="stat" id="totalXp">0</div><div class="stat-label">XP TOTAL</div></div>
+ <div class="card"><div class="stat" id="doneTotal">0</div><div class="stat-label">MISSÕES CONCLUÍDAS</div></div>
+</div>
+<div class="section">
+ <div class="section-head"><h2>MISSÕES DE HOJE</h2><button class="link-btn" onclick="showView('missions')">VER TODAS →</button></div>
+ <div class="panel" id="todayTasks"></div>
+</div>
+<div class="section">
+ <div class="section-head"><h2>ATRIBUTOS</h2><button class="link-btn" onclick="showView('status')">DETALHES →</button></div>
+ <div class="panel" id="miniAttrs"></div>
+</div>
+</section>
+
+<section id="missions" class="view">
+<h1>Missões</h1><p class="muted small">Conclua tarefas para ganhar experiência e fortalecer seus atributos.</p>
+<div class="row between section"><h2>MISSÕES DIÁRIAS</h2><button class="btn secondary" onclick="addMissionForm()">＋ ADICIONAR</button></div>
+<div id="missionList"></div>
+<div id="missionForm" class="panel" style="display:none">
+ <h3>Nova missão</h3><div class="form">
+ <input id="mName" class="field" placeholder="Nome da missão">
+ <select id="mAttr" class="field"><option value="DIS">Disciplina</option><option value="INT">Intelecto</option><option value="TEC">Tecnologia</option><option value="FOR">Força</option><option value="IDI">Idiomas</option></select>
+ <select id="mXp" class="field"><option value="10">10 XP — fácil</option><option value="20" selected>20 XP — normal</option><option value="30">30 XP — desafiadora</option></select>
+ <div class="row"><button class="btn" onclick="saveMission()">SALVAR</button><button class="btn secondary" onclick="document.getElementById('missionForm').style.display='none'">CANCELAR</button></div>
+ </div>
+</div>
+</section>
+
+<section id="routine" class="view">
+<h1>Rotina</h1><p class="muted small">Uma estrutura inicial para suas férias. Ajuste conforme sua realidade.</p>
+<div class="panel section" id="routineList"></div>
+<div class="section panel">
+ <h3>Personalizar horários e atividades</h3><p class="small muted">Você pode adicionar, editar, excluir e reorganizar qualquer item da sua rotina. Os horários sugeridos são apenas um ponto de partida.</p><div class="form">
+ <input id="rTime" class="field" type="time" value="17:00">
+ <input id="rName" class="field" placeholder="Atividade">
+ <input id="rNote" class="field" placeholder="Observação (opcional)">
+ <button class="btn" onclick="addRoutine()">ADICIONAR À ROTINA</button>
+ </div>
+</div>
+</section>
+
+<section id="status" class="view">
+<h1>Status do jogador</h1><p class="muted small">Seus atributos aumentam ao concluir missões relacionadas.</p>
+<div class="hero section"><div class="rank">NÍVEL ATUAL</div><div class="level">LV. <span id="level2">1</span></div><div class="xp-line"><span>XP ACUMULADO</span><span id="xpText2">0 XP</span></div><div class="bar"><i id="xpBar2"></i></div></div>
+<div class="panel section"><h2>ATRIBUTOS</h2><div id="allAttrs"></div></div>
+<div class="panel section"><h2>REGRAS DE EVOLUÇÃO</h2><p class="small muted">Cada missão concluída concede XP automaticamente. A cada 100 XP, você sobe um nível. O atributo associado à missão recebe pontos de evolução. Se um dia passar sem concluir uma missão, nada é descontado no dia a dia: isso fica apenas registrado no balanço mensal da aba <strong>EVOLUÇÃO</strong>.</p></div>
+</section>
+
+<section id="growth" class="view">
+<h1>Minha evolução</h1><p class="muted small">Registre seus estudos, leituras e acompanhe o resumo mensal.</p>
+
+<div class="panel section">
+ <div class="section-head" style="margin-bottom:8px">
+  <h2>RESUMO MENSAL</h2>
+  <select id="monthSelect" class="field" style="width:auto;padding:7px 10px;font-size:12px" onchange="renderMonthlySummary()"></select>
+ </div>
+ <p class="small muted" style="margin:0">Missões não concluídas e dias sem registro não tiram XP no dia a dia — ficam apenas registrados aqui para você revisar no final de cada mês.</p>
+ <div id="monthlySummary"></div>
+</div>
+
+<div class="panel section">
+ <h2>REGISTRO DE HOJE</h2>
+ <div class="form">
+ <select id="logType" class="field"><option>Leitura</option><option>Programação / IA</option><option>Inglês</option><option>Treino</option><option>Disciplina</option></select>
+ <input id="logTitle" class="field" placeholder="O que você fez?">
+ <textarea id="logNote" class="field" placeholder="O que aprendeu? Como foi?"></textarea>
+ <button class="btn" onclick="addLog()">SALVAR REGISTRO</button>
+ </div>
+</div>
+<div class="section"><div class="section-head"><h2>HISTÓRICO</h2><button class="link-btn" onclick="clearLogs()">LIMPAR</button></div><div id="logList"></div></div>
+</section>
+
+<section id="settings" class="view">
+<h1>Configurações</h1><p class="muted small">Personalize seu sistema e proteja seus registros.</p>
+<div class="panel section">
+ <h2>PERFIL</h2><div class="form"><input id="playerName" class="field" placeholder="Nome do jogador"><button class="btn" onclick="saveName()">SALVAR NOME</button></div>
+</div>
+<div class="panel section">
+ <h2>DADOS</h2><p class="small muted">Os dados ficam armazenados neste navegador e neste dispositivo.</p><div class="row"><button class="btn secondary" onclick="exportData()">EXPORTAR BACKUP</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">IMPORTAR</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+</div>
+<div class="panel section">
+ <h2>REINICIAR SISTEMA</h2><p class="small muted">Apaga XP, missões, atributos, registros e configurações locais.</p><button class="btn danger" onclick="resetAll()">REINICIAR DADOS</button>
+</div>
+</section>
+<footer>LIFE SYSTEM • VERSÃO 1.1 • SEU PROGRESSO, SUA RESPONSABILIDADE</footer>
+</div>
+
+<nav class="nav"><div class="nav-inner">
+<button class="active" data-view="dashboard" onclick="showView('dashboard')"><span class="ico">⌂</span>INÍCIO</button>
+<button data-view="missions" onclick="showView('missions')"><span class="ico">⚔</span>MISSÕES</button>
+<button data-view="routine" onclick="showView('routine')"><span class="ico">▦</span>ROTINA</button>
+<button data-view="status" onclick="showView('status')"><span class="ico">◈</span>STATUS</button>
+<button data-view="growth" onclick="showView('growth')"><span class="ico">↗</span>EVOLUÇÃO</button>
+<button data-view="settings" onclick="showView('settings')"><span class="ico">⚙</span>AJUSTES</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='life-system-v1';
+const defaults={
+ xp:0,doneTotal:0,days:{},name:'Jogador',
+ attrs:{INT:0,TEC:0,FOR:0,IDI:0,DIS:0},
+ missions:[
+  {id:1,name:'Ler por 30 minutos',attr:'INT',xp:15},
+  {id:2,name:'Estudar programação ou IA',attr:'TEC',xp:20},
+  {id:3,name:'Praticar inglês por 20 minutos',attr:'IDI',xp:15},
+  {id:4,name:'Realizar treino ou mobilidade',attr:'FOR',xp:20},
+  {id:5,name:'Planejar o dia e organizar o espaço',attr:'DIS',xp:10}
+ ],
+ routine:[
+  {time:'07:30',name:'Acordar e higiene',note:'Arrumar a cama e tomar café.'},
+  {time:'08:00',name:'Leitura',note:'30 a 45 minutos; anotar o que compreendeu.'},
+  {time:'09:00',name:'Programação e IA',note:'Estudo concentrado e prática.'},
+  {time:'10:30',name:'Inglês',note:'Vocabulário, escuta e pronúncia.'},
+  {time:'11:00',name:'Tempo livre',note:'Pausa e descanso.'},
+  {time:'12:00',name:'Almoço e descanso',note:''},
+  {time:'14:00',name:'Exercício físico',note:'Conforme o planejamento semanal.'},
+  {time:'15:00',name:'Banho e recuperação',note:''},
+  {time:'16:00',name:'Projeto ou revisão',note:'Aplicar o que estudou.'},
+  {time:'17:00',name:'Lazer e vida pessoal',note:'Tempo livre sem culpa.'},
+  {time:'22:00',name:'Desacelerar',note:'Preparar-se para dormir.'}
+ ],
+ logs:[],
+ monthlyHistory:{}
+};
+let state=load();
+function load(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+  const merged={...structuredClone(defaults),...saved};
+  if(!merged.monthlyHistory||typeof merged.monthlyHistory!=='object')merged.monthlyHistory={};
+  if(!merged.days||typeof merged.days!=='object')merged.days={};
+  if(!merged.attrs||typeof merged.attrs!=='object')merged.attrs=structuredClone(defaults.attrs);
+  return merged;
+ }catch(e){return structuredClone(defaults)}
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function today(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function monthKey(dateStr){return String(dateStr||today()).slice(0,7)}
+function formatMonthLabel(mk){
+ const [y,m]=mk.split('-');
+ const names=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+ return (names[Number(m)-1]||m)+' '+y;
+}
+function completed(){return state.days[today()]||[]}
+function level(){return Math.floor(state.xp/100)+1}
+function rank(){let l=level();return l>=30?'S':l>=20?'A':l>=12?'B':l>=7?'C':l>=3?'D':'E'}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo(0,0);render()}
+
+function syncMonthlySnapshot(){
+ const mk=monthKey(today());
+ if(!state.monthlyHistory[mk]){
+  state.monthlyHistory[mk]={daysDone:{},xpEarned:0,attrGains:{}};
+ }
+ const done=completed();
+ state.monthlyHistory[mk].daysDone[today()]=done.slice();
+}
+
+function getAvailableMonths(){
+ const set=new Set([monthKey(today())]);
+ Object.keys(state.days||{}).forEach(d=>set.add(monthKey(d)));
+ Object.keys(state.monthlyHistory||{}).forEach(m=>set.add(m));
+ return Array.from(set).sort().reverse();
+}
+
+function renderMonthlySummary(){
+ const sel=document.getElementById('monthSelect');
+ const box=document.getElementById('monthlySummary');
+ if(!sel||!box)return;
+ const months=getAvailableMonths();
+ const prevVal=sel.value;
+ sel.innerHTML=months.map(m=>`<option value="${m}">${formatMonthLabel(m)}</option>`).join('');
+ const activeMonth=months.includes(prevVal)?prevVal:months[0];
+ sel.value=activeMonth;
+
+ const [year,month]=activeMonth.split('-').map(Number);
+ const daysInMonth=new Date(year,month,0).getDate();
+ const now=new Date();
+ const isCurrentMonth=year===now.getFullYear()&&(month-1)===now.getMonth();
+ const maxDay=isCurrentMonth?now.getDate():daysInMonth;
+
+ let activeDays=0;
+ let totalCompletedInMonth=0;
+ let inactiveDays=[];
+
+ for(let day=1;day<=maxDay;day++){
+  const ds=`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+  const doneList=state.days[ds]||[];
+  if(doneList.length>0){
+   activeDays++;
+   totalCompletedInMonth+=doneList.length;
+  }else{
+   inactiveDays.push(ds);
+  }
+ }
+
+ const doneToday=completed();
+ const pendingToday=state.missions.filter(m=>!doneToday.includes(m.id));
+ const totalLogsInMonth=(state.logs||[]).filter(l=>{
+  if(!l.date)return false;
+  const parts=String(l.date).split('/');
+  if(parts.length===3){
+   return `${parts[2]}-${parts[1].padStart(2,'0')}`===activeMonth;
+  }
+  return false;
+ }).length;
+
+ const missedCount=Math.max(0,(maxDay*state.missions.length)-totalCompletedInMonth);
+ const daysLabel=inactiveDays.length>0
+  ? inactiveDays.slice(-6).map(d=>d.slice(8,10)+'/'+d.slice(5,7)).join(', ')
+  : 'Nenhum';
+
+ box.innerHTML=`
+  <div class="month-grid">
+   <div class="month-stat"><strong>${activeDays}/${maxDay}</strong><span>DIAS ATIVOS</span></div>
+   <div class="month-stat"><strong>${totalCompletedInMonth}</strong><span>MISSÕES FEITAS</span></div>
+   <div class="month-stat"><strong>${missedCount}</strong><span>PENDÊNCIAS NO MÊS</span></div>
+   <div class="month-stat"><strong>${totalLogsInMonth}</strong><span>REGISTROS SALVOS</span></div>
+  </div>
+  <div class="month-box">
+   <div class="small"><strong>Dias sem conclusão registrados (${inactiveDays.length}):</strong> <span class="muted">${daysLabel}${inactiveDays.length>6?' ...':''}</span></div>
+   ${isCurrentMonth && pendingToday.length>0
+    ? `<div class="missed-list">${pendingToday.map(m=>`<div class="missed-item">Pendente hoje: ${esc(m.name)} (${m.attr} · ${m.xp} XP)</div>`).join('')}</div>`
+    : `<div class="small muted" style="margin-top:6px">${isCurrentMonth?'Todas as missões de hoje foram concluídas.':'Mês encerrado — registro disponível para revisão.'}</div>`}
+  </div>
+ `;
+}
+
+function render(){
+ syncMonthlySnapshot();
+ const l=level(),xp=state.xp%100,done=completed();
+ document.getElementById('level').textContent=l;document.getElementById('level2').textContent=l;document.getElementById('rankName').textContent='— '+({E:'INICIANTE',D:'APRENDIZ',C:'EXPLORADOR',B:'AVANÇADO',A:'ELITE',S:'LENDÁRIO'}[rank()]);
+ document.getElementById('rankPill').textContent='RANK '+rank();document.getElementById('xpText').textContent=xp+' / 100 XP';document.getElementById('xpText2').textContent=state.xp+' XP';document.getElementById('xpBar').style.width=xp+'%';document.getElementById('xpBar2').style.width=xp+'%';
+ document.getElementById('todayCount').textContent=done.length+'/'+state.missions.length;document.getElementById('streak').textContent=Object.keys(state.days).filter(k=>state.days[k]?.length).length;document.getElementById('totalXp').textContent=state.xp;document.getElementById('doneTotal').textContent=state.doneTotal;
+ document.getElementById('todayTasks').innerHTML=state.missions.slice(0,5).map(m=>taskHTML(m,done.includes(m.id))).join('')||'<div class="empty">Nenhuma missão cadastrada.</div>';
+ document.getElementById('missionList').innerHTML=state.missions.map(m=>`<div class="mission"><div class="mission-top"><strong>${esc(m.name)}</strong><span class="chip">${m.xp} XP</span></div><p>Atributo: ${m.attr} · Missão diária</p>${taskControl(m,done.includes(m.id))}<div class="row" style="margin-top:10px"><button class="link-btn" onclick="editMission(${m.id})">EDITAR</button><button class="link-btn" onclick="deleteMission(${m.id})">EXCLUIR</button></div></div>`).join('')||'<div class="empty">Adicione sua primeira missão.</div>';
+ document.getElementById('routineList').innerHTML=state.routine.map((r,i)=>({r,i})).map(({r,i})=>`<div class="day"><div class="time">${esc(r.time)}</div><div><div class="activity">${esc(r.name)}</div><small>${esc(r.note||'')}</small><div class="row" style="margin-top:7px"><button class="link-btn" onclick="editRoutine(${i})">EDITAR</button><button class="link-btn" onclick="moveRoutine(${i},-1)">↑</button><button class="link-btn" onclick="moveRoutine(${i},1)">↓</button><button class="link-btn" onclick="deleteRoutine(${i})">EXCLUIR</button></div></div></div>`).join('')||'<div class="empty">Nenhuma atividade na rotina. Adicione a primeira abaixo.</div>';
+ const attrNames={INT:'Intelecto',TEC:'Tecnologia',FOR:'Força',IDI:'Idiomas',DIS:'Disciplina'};
+ const attrHTML=Object.keys(state.attrs).map(k=>`<div class="attr"><div class="attr-code">${k}</div><div><div class="small">${attrNames[k]}</div><div class="bar"><i style="width:${Math.min(100,state.attrs[k]*5)}%"></i></div></div><div class="attr-val">${state.attrs[k]}</div></div>`).join('');
+ document.getElementById('allAttrs').innerHTML=attrHTML;document.getElementById('miniAttrs').innerHTML=attrHTML;
+ document.getElementById('logList').innerHTML=state.logs.slice().reverse().map(x=>`<div class="mission"><div class="mission-top"><strong>${esc(x.title)}</strong><span class="chip">${esc(x.type)}</span></div><p>${esc(x.date)}${x.note?' · '+esc(x.note):''}</p></div>`).join('')||'<div class="empty">Seus registros aparecerão aqui.</div>';
+ const nameInput=document.getElementById('playerName');
+ if(nameInput&&document.activeElement!==nameInput)nameInput.value=state.name||'Jogador';
+ renderMonthlySummary();
+}
+function taskHTML(m,isDone){return `<div class="task ${isDone?'done':''}"><input type="checkbox" ${isDone?'checked':''} onchange="toggleMission(${m.id},this.checked)"><div><div class="task-name">${esc(m.name)}</div><div class="task-meta">${m.attr} · missão diária</div></div><div class="xp-tag">+${m.xp} XP</div></div>`}
+function taskControl(m,isDone){return `<label class="row small"><input type="checkbox" ${isDone?'checked':''} onchange="toggleMission(${m.id},this.checked)"> ${isDone?'Concluída':'Marcar como concluída'}</label>`}
+function toggleMission(id,checked){let d=completed();let m=state.missions.find(x=>x.id===id);if(!m)return;if(checked&&!d.includes(id)){d.push(id);state.xp+=m.xp;state.doneTotal++;state.attrs[m.attr]=(state.attrs[m.attr]||0)+1;state.days[today()]=d;toast('Missão concluída: +'+m.xp+' XP')}else if(!checked&&d.includes(id)){state.days[today()]=d.filter(x=>x!==id);state.xp=Math.max(0,state.xp-m.xp);state.doneTotal=Math.max(0,state.doneTotal-1);state.attrs[m.attr]=Math.max(0,(state.attrs[m.attr]||0)-1);toast('Missão desmarcada')}save()}
+function addMissionForm(){document.getElementById('missionForm').style.display='block'}
+function saveMission(){let name=document.getElementById('mName').value.trim();if(!name){toast('Digite o nome da missão');return}state.missions.push({id:Date.now(),name,attr:document.getElementById('mAttr').value,xp:+document.getElementById('mXp').value});document.getElementById('mName').value='';document.getElementById('missionForm').style.display='none';save();toast('Missão adicionada')}
+function editMission(id){
+ let m=state.missions.find(x=>x.id===id);if(!m)return;
+ let name=prompt('Nome da missão:',m.name);if(name===null)return;
+ let xp=prompt('XP da missão (10, 15, 20, 30...):',m.xp);if(xp===null)return;
+ let attr=prompt('Atributo: INT, TEC, FOR, IDI ou DIS',m.attr);if(attr===null)return;
+ attr=attr.trim().toUpperCase();if(!['INT','TEC','FOR','IDI','DIS'].includes(attr)){toast('Atributo inválido');return}
+ if(!name.trim()||!Number.isFinite(+xp)||+xp<0){toast('Nome ou XP inválido');return}
+ m.name=name.trim();m.xp=+xp;m.attr=attr;save();toast('Missão atualizada')
+}
+function deleteMission(id){if(!confirm('Excluir esta missão? O histórico de XP já recebido não será alterado.'))return;state.missions=state.missions.filter(m=>m.id!==id);save()}
+function editRoutine(i){
+ let r=state.routine[i];if(!r)return;
+ let time=prompt('Horário (HH:MM):',r.time);if(time===null)return;
+ let name=prompt('Nome da atividade:',r.name);if(name===null)return;
+ let note=prompt('Detalhes / observações:',r.note||'');if(note===null)return;
+ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!name.trim()){toast('Horário ou nome inválido');return}
+ state.routine[i]={time,name:name.trim(),note};save();toast('Horário/atividade atualizado')
+}
+function deleteRoutine(i){if(!confirm('Excluir esta atividade da rotina?'))return;state.routine.splice(i,1);save();toast('Atividade excluída')}
+function moveRoutine(i,dir){let j=i+dir;if(j<0||j>=state.routine.length)return;[state.routine[i],state.routine[j]]=[state.routine[j],state.routine[i]];save()}
+function addRoutine(){let time=document.getElementById('rTime').value,name=document.getElementById('rName').value.trim(),note=document.getElementById('rNote').value.trim();if(!name){toast('Digite uma atividade');return}state.routine.push({time,name,note});document.getElementById('rName').value='';document.getElementById('rNote').value='';save();toast('Atividade adicionada')}
+function addLog(){let title=document.getElementById('logTitle').value.trim();if(!title){toast('Descreva sua atividade');return}state.logs.push({type:document.getElementById('logType').value,title,note:document.getElementById('logNote').value.trim(),date:new Date().toLocaleDateString('pt-BR')});document.getElementById('logTitle').value='';document.getElementById('logNote').value='';save();toast('Registro salvo')}
+function clearLogs(){if(confirm('Apagar todo o histórico de registros?')){state.logs=[];save()}}
+function saveName(){state.name=document.getElementById('playerName').value.trim()||'Jogador';save();toast('Perfil atualizado')}
+function exportData(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='life-system-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.missions||!x.attrs)throw 0;state={...structuredClone(defaults),...x};save();toast('Backup importado')}catch(err){toast('Arquivo de backup inválido')}};r.readAsText(f)}
+function resetAll(){if(confirm('Tem certeza? Todos os dados locais serão apagados.')){state=structuredClone(defaults);save();toast('Sistema reiniciado')}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body>
+</html>
